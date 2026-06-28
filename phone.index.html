@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الدليل الشامل لصيانة الهواتف — احترف من بيتك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #070B14;
+  --surf:    #0F1624;
+  --card:    #151E30;
+  --blue:    #3B82F6;
+  --cyan:    #06B6D4;
+  --orange:  #F97316;
+  --green:   #22C55E;
+  --yellow:  #FBBF24;
+  --text:    #EFF6FF;
+  --muted:   #7B93B8;
+  --border:  rgba(59,130,246,0.15);
+  --glow:    rgba(59,130,246,0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.75;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; width: 100%; z-index: 200;
+  background: rgba(7,11,20,0.90);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 13px 40px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo {
+  font-family: 'Tajawal', sans-serif; font-weight: 900;
+  font-size: 1.05rem; color: var(--cyan);
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-btn {
+  background: var(--orange); color: #fff; border: none;
+  padding: 9px 26px; border-radius: 8px;
+  font-family: 'Cairo', sans-serif; font-weight: 700; font-size: .9rem;
+  cursor: pointer; transition: .2s;
+  text-decoration: none; display: inline-block;
+}
+.nav-btn:hover { filter: brightness(1.15); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 130px 24px 80px;
+  position: relative; overflow: hidden; text-align: center;
+}
+.hero-glow {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 900px; height: 600px; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.13) 0%, transparent 65%);
+}
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 30%, black 20%, transparent 75%);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3);
+  color: var(--cyan); padding: 6px 18px; border-radius: 50px;
+  font-size: .82rem; font-weight: 700; margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.dot { width: 7px; height: 7px; background: var(--cyan); border-radius: 50%; animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.hero h1 {
+  font-family: 'Tajawal', sans-serif; font-weight: 900;
+  font-size: clamp(2.1rem, 5.5vw, 4rem);
+  line-height: 1.2; margin-bottom: 22px;
+  position: relative; z-index: 1;
+}
+.hl { background: linear-gradient(120deg, var(--blue), var(--cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hl2 { color: var(--orange); }
+
+.hero-sub {
+  font-size: 1.1rem; color: var(--muted); max-width: 580px;
+  margin: 0 auto 42px; position: relative; z-index: 1;
+}
+
+.hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+.btn-main {
+  background: linear-gradient(135deg, var(--orange), #EF4444);
+  color: #fff; border: none; padding: 17px 44px;
+  border-radius: 12px; font-family: 'Cairo', sans-serif;
+  font-weight: 700; font-size: 1.05rem; cursor: pointer;
+  box-shadow: 0 8px 32px rgba(249,115,22,.4);
+  transition: .2s; text-decoration: none; display: inline-block;
+}
+.btn-main:hover { transform: translateY(-3px); box-shadow: 0 14px 40px rgba(249,115,22,.55); }
+
+.btn-ghost {
+  background: transparent; color: var(--text);
+  border: 1px solid var(--border); padding: 17px 32px;
+  border-radius: 12px; font-family: 'Cairo', sans-serif;
+  font-weight: 600; font-size: 1rem; cursor: pointer;
+  transition: .2s; text-decoration: none; display: inline-block;
+}
+.btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+
+/* PRICE BADGE IN HERO */
+.hero-price {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 12px; padding: 12px 24px; margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+.price-now { font-family:'Tajawal',sans-serif; font-size:2rem; font-weight:900; color:var(--green); }
+.price-old { color:var(--muted); text-decoration:line-through; font-size:1.1rem; }
+.price-save {
+  background: var(--orange); color:#fff; font-size:.72rem;
+  font-weight:700; padding:3px 10px; border-radius:50px;
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--surf);
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  display: flex; justify-content: center; flex-wrap: wrap;
+}
+.stat {
+  text-align: center; padding: 28px 52px;
+  border-left: 1px solid var(--border);
+}
+.stat:last-child { border-left: none; }
+.stat-n {
+  font-family:'Tajawal',sans-serif; font-size:2.2rem;
+  font-weight:900; color:var(--cyan); line-height:1;
+}
+.stat-l { font-size:.82rem; color:var(--muted); margin-top:4px; }
+
+/* ─── SECTIONS SHARED ─── */
+.section { padding: 90px 24px; }
+.section-inner { max-width: 1060px; margin: 0 auto; }
+.eyebrow {
+  color: var(--cyan); font-size:.78rem; font-weight:700;
+  letter-spacing:3px; text-transform:uppercase; margin-bottom:12px;
+}
+.section-h {
+  font-family:'Tajawal',sans-serif; font-weight:900;
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height:1.3;
+  margin-bottom:14px;
+}
+.section-p { color:var(--muted); max-width:560px; }
+
+/* ─── WHAT YOU LEARN ─── */
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px; margin-top: 52px;
+}
+.learn-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 24px;
+  display: flex; gap: 18px; align-items: flex-start;
+  transition: .25s;
+}
+.learn-card:hover { border-color: rgba(59,130,246,.45); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+.learn-icon {
+  width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+  background: rgba(59,130,246,0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+}
+.learn-title { font-weight:700; margin-bottom:5px; font-size:.95rem; }
+.learn-desc { color:var(--muted); font-size:.82rem; line-height:1.65; }
+
+/* ─── CHAPTERS ─── */
+.chapters-bg { background: var(--surf); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.chapters-list { display: flex; flex-direction:column; gap:12px; margin-top:48px; }
+.chapter {
+  background: var(--card); border:1px solid var(--border);
+  border-radius:12px; padding:18px 24px;
+  display:flex; align-items:center; gap:18px;
+}
+.ch-num {
+  min-width:38px; height:38px; border-radius:8px;
+  background:rgba(6,182,212,.12); border:1px solid rgba(6,182,212,.25);
+  color:var(--cyan); font-family:'Tajawal',sans-serif;
+  font-weight:900; font-size:.9rem;
+  display:flex; align-items:center; justify-content:center;
+}
+.ch-title { font-weight:700; font-size:.92rem; }
+.ch-sub { font-size:.78rem; color:var(--muted); }
+
+/* ─── WHY BUY ─── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 18px; margin-top: 52px;
+}
+.why-card {
+  background: var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:32px 24px; text-align:center; transition:.25s;
+}
+.why-card:hover { border-color:rgba(249,115,22,.4); transform:translateY(-4px); }
+.why-emoji { font-size:2.4rem; margin-bottom:14px; }
+.why-title { font-weight:700; margin-bottom:8px; }
+.why-desc { color:var(--muted); font-size:.83rem; }
+
+/* ─── TESTIMONIALS ─── */
+.testi-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:18px; margin-top:52px;
+}
+.testi {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px;
+}
+.stars { color:var(--yellow); letter-spacing:3px; margin-bottom:12px; font-size:.95rem; }
+.testi-body { color:var(--muted); font-size:.87rem; margin-bottom:18px; line-height:1.75; }
+.testi-name { font-weight:700; font-size:.88rem; }
+.testi-role { color:var(--muted); font-size:.76rem; }
+
+/* ─── PRICING ─── */
+.pricing-wrap { max-width:480px; margin:0 auto; }
+.price-box {
+  background:var(--card);
+  border:2px solid rgba(59,130,246,.35);
+  border-radius:24px; padding:52px 44px;
+  text-align:center; position:relative; overflow:hidden;
+}
+.price-box::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg, var(--blue), var(--cyan));
+}
+.best-badge {
+  position:absolute; top:20px; left:20px;
+  background:var(--orange); color:#fff;
+  font-size:.7rem; font-weight:700; padding:4px 14px; border-radius:50px;
+}
+.price-label { color:var(--muted); font-size:.85rem; margin-bottom:16px; }
+.price-big {
+  font-family:'Tajawal',sans-serif; font-size:4rem; font-weight:900;
+  color:var(--text); line-height:1;
+}
+.price-curr { font-size:1.4rem; vertical-align:top; line-height:4rem; }
+.price-was { color:var(--muted); text-decoration:line-through; font-size:1.1rem; margin-top:4px; }
+.price-discount { color:var(--green); font-size:.82rem; font-weight:700; margin-top:4px; margin-bottom:32px; }
+
+.features { list-style:none; text-align:right; margin-bottom:36px; display:flex; flex-direction:column; gap:11px; }
+.feat { display:flex; align-items:center; gap:12px; font-size:.9rem; }
+.feat-check { color:var(--green); font-weight:700; font-size:1rem; flex-shrink:0; }
+
+/* ─── PAYMENT ─── */
+.payment-section { padding:0 24px 90px; }
+.payment-inner { max-width:680px; margin:0 auto; }
+.payment-title {
+  font-family:'Tajawal',sans-serif; font-weight:800;
+  font-size:1.5rem; text-align:center; margin-bottom:32px;
+}
+.pay-cards { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+.pay-card {
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; padding:28px 24px; text-align:center; transition:.25s;
+}
+.pay-card:hover { border-color:rgba(59,130,246,.4); }
+.pay-logo { font-size:2rem; margin-bottom:10px; }
+.pay-name { font-weight:700; font-size:1rem; margin-bottom:10px; }
+.pay-detail {
+  background:rgba(0,0,0,.3); border:1px solid var(--border);
+  border-radius:8px; padding:10px 12px;
+  font-family:monospace; font-size:.78rem; color:var(--cyan);
+  word-break:break-all; line-height:1.5; margin-bottom:10px;
+}
+.pay-note { color:var(--muted); font-size:.76rem; }
+
+.pay-after {
+  text-align:center; margin-top:28px;
+  color:var(--muted); font-size:.85rem;
+}
+.pay-after strong { color:var(--text); }
+.whatsapp-btn {
+  display:inline-flex; align-items:center; gap:10px;
+  background:#25D366; color:#fff; font-weight:700;
+  font-family:'Cairo',sans-serif; font-size:1rem;
+  padding:15px 36px; border-radius:12px; margin-top:20px;
+  text-decoration:none; transition:.2s;
+  box-shadow:0 6px 24px rgba(37,211,102,.35);
+}
+.whatsapp-btn:hover { filter:brightness(1.1); transform:translateY(-2px); }
+
+/* ─── GUARANTEE ─── */
+.guarantee-strip {
+  background: rgba(34,197,94,0.08);
+  border-top:1px solid rgba(34,197,94,.2);
+  border-bottom:1px solid rgba(34,197,94,.2);
+  padding:32px 24px; text-align:center;
+}
+.guarantee-strip p { color:var(--muted); font-size:.9rem; margin-top:8px; }
+
+/* ─── FAQ ─── */
+.faq-list { display:flex; flex-direction:column; gap:0; margin-top:48px; }
+.faq-item {
+  border-bottom:1px solid var(--border);
+  padding:20px 0; cursor:pointer;
+}
+.faq-q {
+  font-weight:700; font-size:.93rem;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+}
+.faq-arrow { color:var(--cyan); font-size:1.2rem; transition:.2s; flex-shrink:0; }
+.faq-a { color:var(--muted); font-size:.86rem; margin-top:12px; display:none; line-height:1.8; }
+.faq-item.open .faq-a { display:block; }
+.faq-item.open .faq-arrow { transform:rotate(180deg); }
+
+/* ─── FOOTER ─── */
+footer {
+  padding:40px 24px;
+  border-top:1px solid var(--border);
+  text-align:center; color:var(--muted); font-size:.8rem;
+}
+
+/* ─── STICKY CTA BOTTOM ─── */
+.sticky-bar {
+  position:fixed; bottom:0; left:0; right:0; z-index:300;
+  background:rgba(7,11,20,.95); border-top:1px solid var(--border);
+  backdrop-filter:blur(12px);
+  padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  flex-wrap:wrap;
+}
+.sticky-info { display:flex; align-items:center; gap:14px; }
+.sticky-price { font-family:'Tajawal',sans-serif; font-weight:900; font-size:1.5rem; color:var(--green); }
+.sticky-was { color:var(--muted); text-decoration:line-through; font-size:.9rem; }
+.sticky-btn { flex-shrink:0; }
+
+/* MOBILE */
+@media(max-width:640px){
+  nav { padding:12px 20px; }
+  .stat { padding:22px 26px; }
+  .pay-cards { grid-template-columns:1fr; }
+  .price-box { padding:40px 24px; }
+  .sticky-bar { justify-content:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">📱 دليل الصيانة</div>
+  <a class="nav-btn" href="#payment">اشتري الآن — 15$</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid"></div>
+
+  <div class="chip"><span class="dot"></span> الكتاب الإلكتروني الأكثر شمولاً بالعربية</div>
+
+  <h1>
+    تعلّم صيانة الهواتف<br>
+    <span class="hl">من الصفر</span> حتى <span class="hl2">الاحتراف</span>
+  </h1>
+
+  <p class="hero-sub">
+    الدليل الشامل الذي يأخذك خطوة بخطوة — من أبسط الأعطال حتى أعقد مشاكل اللوحة الأم.
+    بأسلوب عملي واضح، بدون مصطلحات معقدة.
+  </p>
+
+  <div class="hero-price">
+    <div>
+      <div class="price-now">15$</div>
+    </div>
+    <div>
+      <div class="price-old">25$</div>
+      <div class="price-save">وفّر 40%</div>
+    </div>
+    <div style="color:var(--green);font-size:.82rem;font-weight:700;">⚡ عرض محدود</div>
+  </div>
+
+  <div class="hero-btns">
+    <a class="btn-main" href="#payment">🛒 احصل على الكتاب الآن</a>
+    <a class="btn-ghost" href="#learn">ماذا ستتعلم؟</a>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-n">+250</div><div class="stat-l">صفحة تعليمية</div></div>
+  <div class="stat"><div class="stat-n">12</div><div class="stat-l">فصلاً متخصصاً</div></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">محتوى عربي</div></div>
+  <div class="stat"><div class="stat-n">PDF</div><div class="stat-l">تحميل فوري</div></div>
+</div>
+
+<!-- ═══════════ WHAT YOU LEARN ═══════════ -->
+<section class="section" id="learn">
+  <div class="section-inner">
+    <div class="eyebrow">ماذا ستتعلم</div>
+    <h2 class="section-h">كل ما تحتاجه لتصبح محترف صيانة</h2>
+    <p class="section-p">يشمل الكتاب كل الجوانب الأساسية والمتقدمة — مع صور توضيحية وخطوات عملية لكل موضوع.</p>
+
+    <div class="learn-grid">
+      <div class="learn-card">
+        <div class="learn-icon">🔧</div>
+        <div>
+          <div class="learn-title">أدوات الصيانة الاحترافية</div>
+          <div class="learn-desc">تعرّف على كل أداة تحتاجها، ومتى تستخدمها، وكيف تختار الجودة المناسبة لميزانيتك.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🔍</div>
+        <div>
+          <div class="learn-title">تشخيص الأعطال بدقة</div>
+          <div class="learn-desc">منهجية واضحة لتحديد المشكلة بسرعة — قبل فتح أي هاتف وقبل شراء أي قطعة.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">📱</div>
+        <div>
+          <div class="learn-title">فك وتركيب الأجهزة</div>
+          <div class="learn-desc">خطوات مفصّلة لفك هواتف آيفون وسامسونج وهواوي دون إتلاف أي مكون.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🖥️</div>
+        <div>
+          <div class="learn-title">إصلاح الشاشات واللمس</div>
+          <div class="learn-desc">كيف تبدّل شاشة مكسورة أو تصلح مشاكل اللمس في أشهر موديلات الهواتف.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">🔋</div>
+        <div>
+          <div class="learn-title">البطاريات ومشاكل الشحن</div>
+          <div class="learn-desc">تبديل البطاريات، إصلاح مداخل الشحن، وتشخيص مشاكل الشحن البطيء أو المنقطع.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">📷</div>
+        <div>
+          <div class="learn-title">كاميرات وميكروفونات</div>
+          <div class="learn-desc">أعطال الكاميرا الشائعة وطريقة إصلاحها، ومشاكل الميكروفون والسماعة.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">💧</div>
+        <div>
+          <div class="learn-title">أضرار الماء والرطوبة</div>
+          <div class="learn-desc">الخطوات الصحيحة لإنقاذ هاتف سقط في الماء — وما يجب تجنّبه تماماً.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">⚡</div>
+        <div>
+          <div class="learn-title">إصلاح اللوحة الأم</div>
+          <div class="learn-desc">مقدمة متقدمة في إصلاح الدوائر الإلكترونية وأشهر مشاكل IC والمكثفات.</div>
+        </div>
+      </div>
+      <div class="learn-card">
+        <div class="learn-icon">💼</div>
+        <div>
+          <div class="learn-title">إدارة ورشة الصيانة</div>
+          <div class="learn-desc">كيف تسعّر عملك، تتعامل مع الزبائن، وتحوّل مهارتك إلى دخل ثابت.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CHAPTERS ═══════════ -->
+<section class="section chapters-bg" id="chapters">
+  <div class="section-inner">
+    <div class="eyebrow">فهرس الكتاب</div>
+    <h2 class="section-h">12 فصلاً تأخذك من المبتدئ إلى المحترف</h2>
+    <p class="section-p">محتوى منظّم بالتسلسل الصحيح — كل فصل يبني على الذي قبله.</p>
+
+    <div class="chapters-list">
+      <div class="chapter"><div class="ch-num">01</div><div><div class="ch-title">مقدمة في عالم الصيانة</div><div class="ch-sub">مجال الصيانة، الفرص، ومتطلبات الدخول</div></div></div>
+      <div class="chapter"><div class="ch-num">02</div><div><div class="ch-title">الأدوات والمعدات</div><div class="ch-sub">ما تحتاجه للبدء، ومستويات الاحتراف المختلفة</div></div></div>
+      <div class="chapter"><div class="ch-num">03</div><div><div class="ch-title">بنية الهاتف الداخلية</div><div class="ch-sub">تعرّف على مكونات الهاتف ووظيفة كل جزء</div></div></div>
+      <div class="chapter"><div class="ch-num">04</div><div><div class="ch-title">فك وتركيب الأجهزة</div><div class="ch-sub">خطوات احترافية لأشهر الموديلات دون إتلاف</div></div></div>
+      <div class="chapter"><div class="ch-num">05</div><div><div class="ch-title">الشاشات وتقنيات العرض</div><div class="ch-sub">LCD مقابل OLED، وطريقة التبديل الصحيحة</div></div></div>
+      <div class="chapter"><div class="ch-num">06</div><div><div class="ch-title">البطاريات ودوائر الطاقة</div><div class="ch-sub">التبديل، التشخيص، والمشاكل الخفية في الشحن</div></div></div>
+      <div class="chapter"><div class="ch-num">07</div><div><div class="ch-title">الكاميرات والإشارات</div><div class="ch-sub">أعطال الكاميرا والميكروفون والسماعة</div></div></div>
+      <div class="chapter"><div class="ch-num">08</div><div><div class="ch-title">أضرار الماء والحوادث</div><div class="ch-sub">بروتوكول الإنقاذ الصحيح خطوة بخطوة</div></div></div>
+      <div class="chapter"><div class="ch-num">09</div><div><div class="ch-title">البرمجيات وفلاش الأجهزة</div><div class="ch-sub">مشاكل النظام، الريكفري، وإعادة الفلاش</div></div></div>
+      <div class="chapter"><div class="ch-num">10</div><div><div class="ch-title">إصلاح اللوحة الأم — مقدمة</div><div class="ch-sub">القراءة بالميتر، تحديد الدوائر المعطوبة</div></div></div>
+      <div class="chapter"><div class="ch-num">11</div><div><div class="ch-title">أعطال متقدمة وحلولها</div><div class="ch-sub">حالات دراسية حقيقية مع التشخيص والإصلاح</div></div></div>
+      <div class="chapter"><div class="ch-num">12</div><div><div class="ch-title">إدارة ورشة الصيانة</div><div class="ch-sub">التسعير، التعامل مع الزبائن، وبناء السمعة</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ WHY BUY ═══════════ -->
+<section class="section" id="why">
+  <div class="section-inner">
+    <div class="eyebrow">لماذا عليك الشراء</div>
+    <h2 class="section-h">6 أسباب تجعل هذا الكتاب مختلفاً</h2>
+    <p class="section-p">ليس مجرد كتاب — هو خريطة الطريق التي تحتاجها لتبدأ وتنجح.</p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-emoji">🇸🇦</div>
+        <div class="why-title">بالعربية الكاملة</div>
+        <div class="why-desc">محتوى مكتوب بأسلوب عربي واضح — لا ترجمات ركيكة ولا مصطلحات غامضة.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">🎯</div>
+        <div class="why-title">عملي 100%</div>
+        <div class="why-desc">كل فصل فيه خطوات قابلة للتطبيق الفوري — لا نظريات بلا فائدة.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">📈</div>
+        <div class="why-title">من المبتدئ للمحترف</div>
+        <div class="why-desc">يبدأ معك من الصفر ويأخذك إلى مستويات متقدمة بتدرّج منطقي.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">⚡</div>
+        <div class="why-title">تحميل فوري</div>
+        <div class="why-desc">بعد الدفع تحصل على الكتاب فوراً — لا انتظار ولا شحن.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">💰</div>
+        <div class="why-title">استثمار ذكي</div>
+        <div class="why-desc">مهارة صيانة واحدة تعلّمتها من الكتاب قد توفر لك أضعاف ثمنه من أول إصلاح.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-emoji">🔄</div>
+        <div class="why-title">تحديثات مجانية</div>
+        <div class="why-desc">تشتري مرة وتستفيد للأبد — كل تحديث يصلك بلا رسوم إضافية.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section chapters-bg">
+  <div class="section-inner">
+    <div class="eyebrow">آراء القرّاء</div>
+    <h2 class="section-h">ماذا قال من طبّق ما في الكتاب؟</h2>
+
+    <div class="testi-grid">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-body">"بدأت من صفر تام ولم أكن أعرف حتى كيف أفتح الهاتف. بعد أسبوعين من الكتاب أصلحت شاشة آيفون بنفسي ووفّرت 60 دولاراً."</div>
+        <div class="testi-name">محمد الزهراني</div>
+        <div class="testi-role">طالب جامعي — الرياض</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-body">"فتحت ورشة صغيرة بعد ما أتممت الكتاب. الفصل الأخير عن إدارة الورشة وحده يستحق أضعاف السعر. محتوى واقعي جداً."</div>
+        <div class="testi-name">أحمد الحربي</div>
+        <div class="testi-role">صاحب ورشة — جدة</div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <div class="testi-body">"أنا تقني منذ 3 سنوات لكن فصل اللوحة الأم علّمني أشياء لم أجدها في أي مصدر عربي آخر. شكراً جزيلاً."</div>
+        <div class="testi-name">خالد المنصور</div>
+        <div class="testi-role">تقني محترف — الكويت</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section class="section" id="pricing">
+  <div class="section-inner" style="text-align:center;">
+    <div class="eyebrow">السعر</div>
+    <h2 class="section-h" style="margin:0 auto 14px;">عرض الإطلاق — محدود</h2>
+    <p class="section-p" style="margin:0 auto 48px;">السعر سيرتفع بعد انتهاء العرض. احجز نسختك الآن بالسعر المخفّض.</p>
+
+    <div class="pricing-wrap">
+      <div class="price-box">
+        <div class="best-badge">🔥 عرض خاص</div>
+        <div class="price-label">الكتاب الشامل — PDF كامل</div>
+        <div class="price-big"><span class="price-curr">$</span>15</div>
+        <div class="price-was">السعر الأصلي: $25</div>
+        <div class="price-discount">✅ وفّر 40% — تحميل فوري</div>
+
+        <ul class="features">
+          <li class="feat"><span class="feat-check">✓</span> الكتاب كاملاً (250+ صفحة PDF)</li>
+          <li class="feat"><span class="feat-check">✓</span> 12 فصلاً من الأساسيات للمتقدم</li>
+          <li class="feat"><span class="feat-check">✓</span> صور توضيحية لكل خطوة</li>
+          <li class="feat"><span class="feat-check">✓</span> جدول تشخيص الأعطال السريع (بونص)</li>
+          <li class="feat"><span class="feat-check">✓</span> قائمة أدوات الصيانة الأساسية (بونص)</li>
+          <li class="feat"><span class="feat-check">✓</span> تحديثات مجانية مدى الحياة</li>
+          <li class="feat"><span class="feat-check">✓</span> دعم مباشر عبر واتساب</li>
+        </ul>
+
+        <a class="btn-main" href="#payment" style="display:block;text-align:center;border-radius:12px;font-size:1.1rem;padding:18px;">
+          🛒 اشتري الآن — 15$ فقط
+        </a>
+        <p style="color:var(--muted);font-size:.78rem;margin-top:14px;">🔒 دفع آمن · تحميل فوري · ضمان الرضا</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PAYMENT ═══════════ -->
+<section class="payment-section" id="payment">
+  <div class="payment-inner">
+    <div class="payment-title">💳 طرق الدفع</div>
+
+    <div class="pay-cards">
+      <!-- Wish Money -->
+      <div class="pay-card">
+        <div class="pay-logo">💳</div>
+        <div class="pay-name">Wish Money</div>
+        <p style="color:var(--muted);font-size:.82rem;margin-bottom:12px;">حوّل المبلغ على الرقم التالي:</p>
+        <div class="pay-detail">76787559</div>
+        <div class="pay-note">بعد التحويل أرسل لقطة شاشة عبر واتساب</div>
+      </div>
+
+      <!-- Binance -->
+      <div class="pay-card">
+        <div class="pay-logo">🟡</div>
+        <div class="pay-name">Binance (USDT)</div>
+        <p style="color:var(--muted);font-size:.82rem;margin-bottom:12px;">أرسل USDT على عنوان المحفظة:</p>
+        <div class="pay-detail">0x62Ebaf0C76A4452Bb25Fc6dF7FC2687De4437E81</div>
+        <div class="pay-note">شبكة BEP20 (BSC) · أرسل إيصال للواتساب</div>
+      </div>
+    </div>
+
+    <!-- Steps after payment -->
+    <div class="pay-after">
+      <strong>بعد الدفع:</strong><br>
+      أرسل لقطة شاشة للإيصال على واتساب وستصلك نسختك من الكتاب خلال دقائق ✅
+      <br><br>
+      <a class="whatsapp-btn" href="https://wa.me/96176787559" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.109 1.51 5.845L.057 23.032a.75.75 0 0 0 .914.915l5.243-1.453A11.953 11.953 0 0 0 12 24c6.626 0 12-5.373 12-12S18.626 0 12 0zm0 21.75a9.746 9.746 0 0 1-4.928-1.333l-.353-.21-3.614 1.002.965-3.52-.23-.363A9.72 9.72 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        تواصل عبر واتساب
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section class="section">
+  <div class="section-inner" style="max-width:700px;">
+    <div class="eyebrow">أسئلة شائعة</div>
+    <h2 class="section-h">لديك سؤال؟</h2>
+
+    <div class="faq-list">
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">هل الكتاب مناسب للمبتدئين الكاملين؟ <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">نعم تماماً. يبدأ الكتاب من الصفر المطلق ولا يفترض أي خبرة سابقة. ستجد كل مصطلح يُشرح عند ذكره أول مرة.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">كيف أحصل على الكتاب بعد الدفع؟ <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">بعد إرسال إيصال الدفع عبر واتساب، ستصلك رسالة فيها رابط تحميل مباشر خلال دقائق معدودة.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">هل يشمل الكتاب آيفون وسامسونج معاً؟ <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">نعم. يغطي الكتاب المبادئ العامة التي تنطبق على جميع الهواتف، مع أمثلة تطبيقية تفصيلية لآيفون وسامسونج وهواوي.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">هل يمكنني الدفع بطريقة أخرى؟ <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">حالياً ندعم Wish Money و Binance (USDT). إذا احتجت طريقة مختلفة، تواصل معنا على واتساب وسنحاول إيجاد حل.</div>
+      </div>
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">هل سيبقى سعر 15$ دائماً؟ <span class="faq-arrow">▾</span></div>
+        <div class="faq-a">لا، هذا سعر الإطلاق المخصص للمشترين الأوائل. بعد انتهاء العرض سيعود السعر إلى 25$.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div style="font-size:1.5rem;margin-bottom:8px;">📱</div>
+  <p>الدليل الشامل لصيانة الهواتف — حقوق النشر محفوظة © 2025</p>
+  <p style="margin-top:8px;">للتواصل: <a href="https://wa.me/96176787559" style="color:var(--cyan);text-decoration:none;">واتساب</a></p>
+</footer>
+
+<!-- ═══════════ STICKY BAR ═══════════ -->
+<div class="sticky-bar">
+  <div class="sticky-info">
+    <div>
+      <div style="font-size:.75rem;color:var(--muted);">السعر الأصلي <span style="text-decoration:line-through;">25$</span></div>
+      <div class="sticky-price">15$ فقط</div>
+    </div>
+    <div style="background:rgba(249,115,22,.15);border:1px solid rgba(249,115,22,.3);color:var(--orange);padding:5px 12px;border-radius:50px;font-size:.75rem;font-weight:700;">⚡ عرض محدود</div>
+  </div>
+  <div class="sticky-btn">
+    <a class="btn-main" href="#payment" style="padding:13px 32px;font-size:.95rem;">🛒 اشتري الآن</a>
+  </div>
+</div>
+
+</body>
+</html>
